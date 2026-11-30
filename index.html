@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Akademi Data BPVP Padang</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+/* VOICE everyday learning: friendly, clear, confident for beginners
+   IDEA a rail route map: the course is a line through three zones, each meeting a station
+   PICTURE the route map itself, stations light up as videos are finished, click to ride
+   COLOUR deep sea-blue ground, white panels, zones teal / cobalt / vermilion, sun-yellow accent
+   TYPE Plus Jakarta Sans (designed in Indonesia) for display and text
+   LAYOUT laptop: title + progress above the full-width map; phone: title, map, buttons, then modules */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f8fb,#0b1622);--panel:light-dark(#ffffff,#13222f);--ink:light-dark(#0d1b2a,#e8eef5);--soft:light-dark(#4a5a6c,#a9b8c8);
+--line:light-dark(#d9e1ea,#24384a);--sea:#0a3d62;--sea2:#0f4c78;--sun:#ffc145;
+--z1:light-dark(#0b7a75,#2bb3ac);--z2:light-dark(#2f55c9,#7a98ff);--z3:light-dark(#d9480f,#ff8a5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+a{color:inherit}
+img,video{max-width:100%;display:block}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.skip{position:absolute;left:-999px;top:8px;background:var(--sun);color:#0d1b2a;padding:10px 16px;border-radius:8px;z-index:50;font-weight:700}
+.skip:focus{left:12px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:6px}
+header{position:sticky;top:0;z-index:20;background:var(--sea);color:#fff}
+.nav{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:10px max(5vw,16px)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none;font-size:17px;line-height:1.15}
+.brand small{display:block;font-weight:500;font-size:13px;color:#bcd3e6}
+.mark{width:36px;height:36px;flex:none}
+.nav nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.nav nav a{text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:600;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+.nav nav a:hover{background:#ffffff1f}
+.hero{background:linear-gradient(180deg,var(--sea) 0%,var(--sea2) 100%);color:#fff;padding-top:clamp(24px,3vw,44px)}
+.top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:end}
+h1{font-size:clamp(32px,4.6vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance;font-weight:800}
+.lead{font-size:17px;color:#d6e4f0;max-width:60ch;margin:0}
+.prog{background:#ffffff14;border:1px solid #ffffff2a;border-radius:16px;padding:18px 20px}
+.prog b{font-size:clamp(30px,4vw,42px);line-height:1;color:var(--sun)}
+.bar{height:10px;background:#ffffff26;border-radius:9px;overflow:hidden;margin:12px 0 10px}
+.bar i{display:block;height:100%;background:var(--sun);width:0;transition:width .6s}
+.prog p{margin:0;font-size:15px;color:#d6e4f0}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:10px;border:2px solid transparent;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
+.btn.pri{background:var(--sun);color:#0d1b2a}
+.btn.pri:hover{background:#ffd27a}
+.btn.ghost{background:transparent;color:#fff;border-color:#ffffff66}
+.btn.ghost:hover{background:#ffffff1a}
+.mapbox{margin-top:26px;background:#06283f;border-radius:20px 20px 0 0;padding:14px 10px 6px;border:1px solid #ffffff1f;border-bottom:0}
+.fig{position:relative;min-height:240px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.legend{display:flex;gap:18px;flex-wrap:wrap;padding:6px 12px 10px;font-size:14px;color:#cfe0ee}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:14px;height:14px;border-radius:50%;display:inline-block}
+.stn{cursor:pointer}
+.stn:focus{outline:none}
+.stn:focus-visible circle.ring{stroke:var(--sun);stroke-width:4}
+h2{font-size:clamp(26px,3vw,34px);line-height:1.1;letter-spacing:-.02em;margin:0 0 8px}
+.sub{color:var(--soft);margin:0 0 22px;max-width:70ch}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:20px}
+.chip{min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.search{flex:1 1 240px;max-width:360px;margin-left:auto}
+.search input{width:100%;min-height:44px;font:inherit;font-size:16px;padding:10px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.card.done{border-color:color-mix(in srgb,var(--c) 60%,var(--line))}
+.ch{display:flex;align-items:center;gap:12px}
+.num{width:44px;height:44px;flex:none;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:var(--c)}
+.card.done .num{box-shadow:0 0 0 3px var(--panel),0 0 0 5px var(--c)}
+.lvl{font-size:13px;font-weight:700;color:var(--c)}
+.card h3{font-size:18px;line-height:1.25;margin:2px 0 0}
+.card ul{margin:0;padding-left:18px;color:var(--soft);font-size:15px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.play{flex:1 1 120px;justify-content:center;background:color-mix(in srgb,var(--c) 12%,var(--panel));color:var(--ink);border-color:color-mix(in srgb,var(--c) 40%,transparent)}
+.play:hover{background:color-mix(in srgb,var(--c) 22%,var(--panel))}
+.play small{font-weight:500;color:var(--soft)}
+.chk{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--soft);min-height:44px;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--c)}
+.empty{padding:28px;text-align:center;color:var(--soft);border:1.5px dashed var(--line);border-radius:16px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+.step svg{width:56px;height:56px;margin-bottom:8px}
+.step h3{margin:0 0 6px;font-size:18px}
+.step p{margin:0;color:var(--soft);font-size:15px}
+.std{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:28px;align-items:start}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--panel);border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:color-mix(in srgb,var(--sea) 10%,var(--panel))}
+.alt{background:color-mix(in srgb,var(--sea) 6%,var(--bg))}
+footer{background:var(--sea);color:#d6e4f0}
+footer .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+footer h3{color:#fff;font-size:16px;margin:0 0 6px}
+footer p{margin:0;font-size:15px}
+dialog{width:min(980px,96vw);max-height:94vh;border:0;border-radius:18px;padding:0;background:var(--panel);color:var(--ink);overflow:auto}
+dialog::backdrop{background:#04121ecc}
+.dh{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.dh h3{margin:0;font-size:18px;line-height:1.25;flex:1}
+.x{width:44px;height:44px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font-size:22px;cursor:pointer}
+dialog video{width:100%;background:#000;aspect-ratio:16/9}
+.dbody{padding:14px 16px 18px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.tabs{display:flex;gap:6px}
+.tab{min-height:44px;padding:8px 14px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.note{font-size:14px;color:var(--soft);margin:0;flex-basis:100%}
+.sp{margin-left:auto;display:flex;gap:8px}
+.nb{background:transparent;color:var(--ink);border-color:var(--line)}
+@media(max-width:900px){.top,.std{grid-template-columns:minmax(0,1fr)}footer .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.steps{grid-template-columns:minmax(0,1fr)}.nav nav a{padding:10px 8px}.search{max-width:none;margin-left:0}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;gap:12px;border:0;padding:3px 10px}.stack td::before{content:attr(data-l);font-weight:700;min-width:7.5em;flex:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar i{transition:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#modul">Langsung ke daftar materi</a>
+<header>
+  <div class="nav">
+    <a class="brand" href="#beranda" aria-label="Akademi Data BPVP Padang, ke beranda">
+      <svg class="mark" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#ffc145"/><path d="M8 26 L15 17 L21 21 L28 10" fill="none" stroke="#0a3d62" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="28" cy="10" r="3" fill="#0a3d62"/></svg>
+      <span>Akademi Data<small>BPVP Padang · Junior Data Analis</small></span>
+    </a>
+    <nav aria-label="Navigasi utama">
+      <a href="#modul">Materi</a><a href="#panduan">Cara belajar</a><a href="#standar">Standar industri</a><a href="#info">Info</a>
+    </nav>
+  </div>
+</header>
+
+<main id="beranda">
+<section class="hero band" aria-labelledby="judul">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1 id="judul">Belajar analisis data, dari nol sampai siap kerja</h1>
+        <p class="lead">Ikuti jalur 15 pertemuan dan 6 materi lanjut. Setiap stasiun berisi video teori singkat dan video praktik langkah demi langkah dengan Python, SQL, dan dashboard.</p>
+        <div class="cta">
+          <button class="btn pri" id="lanjut" type="button">Mulai belajar</button>
+          <a class="btn ghost" href="#modul">Lihat semua materi</a>
+        </div>
+      </div>
+      <div class="prog" aria-live="polite">
+        <b id="pct">0%</b> <span>jalur selesai</span>
+        <div class="bar" role="progressbar" aria-label="Kemajuan belajar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="pbar"><i id="pfill"></i></div>
+        <p id="pinfo">0 dari 21 stasiun ditandai selesai. Kemajuan tersimpan di browser ini.</p>
+      </div>
+    </div>
+    <div class="mapbox">
+      <div class="fig" id="mapfig"><svg id="map" role="group" aria-label="Peta jalur belajar: pilih stasiun untuk memutar videonya"></svg></div>
+      <div class="legend" aria-hidden="true">
+        <span><i style="background:#2bb3ac"></i>Pemula · P1–P7</span>
+        <span><i style="background:#7a98ff"></i>Menengah · P8–P13</span>
+        <span><i style="background:#ff8a5c"></i>Lanjut · P14–P15, A1–A6</span>
+        <span><i style="background:#ffc145"></i>Sudah selesai</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="modul" aria-labelledby="hm">
+  <div class="wrap">
+    <h2 id="hm">Semua materi</h2>
+    <p class="sub">Tonton video teori lebih dulu, lalu ikuti video praktik sambil mengetik kode di VS Code atau Google Colab. Tandai selesai agar kemajuan terlihat di peta.</p>
+    <div class="tools">
+      <div role="group" aria-label="Saring menurut level" style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="chip" data-f="all" aria-pressed="true" type="button">Semua</button>
+        <button class="chip" data-f="1" aria-pressed="false" type="button">Pemula</button>
+        <button class="chip" data-f="2" aria-pressed="false" type="button">Menengah</button>
+        <button class="chip" data-f="3" aria-pressed="false" type="button">Lanjut</button>
+      </div>
+      <label class="search"><span class="skip" style="position:absolute;left:-999px">Cari materi</span><input id="q" type="search" placeholder="Cari: SQL, grafik, machine learning…" autocomplete="off"></label>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="band alt" id="panduan" aria-labelledby="hp">
+  <div class="wrap">
+    <h2 id="hp">Cara belajar di setiap stasiun</h2>
+    <p class="sub">Satu stasiun bisa diselesaikan dalam satu sesi kelas atau belajar mandiri sekitar 30–60 menit.</p>
+    <div class="steps">
+      <div class="step"><svg viewBox="0 0 56 56" aria-hidden="true"><rect x="4" y="10" width="48" height="32" rx="6" fill="#0b7a75"/><path d="M24 19 L35 26 L24 33 Z" fill="#fff"/><rect x="18" y="45" width="20" height="4" rx="2" fill="#0b7a75" opacity=".5"/></svg><h3>1. Tonton teori</h3><p>Video 1,5 menit: konsep, contoh kasus industri, dan dua kuis. Jeda saat hitung mundur kuis untuk menjawab.</p></div>
+      <div class="step"><svg viewBox="0 0 56 56" aria-hidden="true"><rect x="4" y="8" width="48" height="38" rx="6" fill="#2f55c9"/><rect x="4" y="8" width="48" height="8" rx="4" fill="#1d3a91"/><path d="M14 26 l6 5 -6 5 M24 36 h14" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg><h3>2. Ikuti praktik</h3><p>Ketik ulang kode di VS Code atau Colab. Instruksi setiap langkah tampil di bagian bawah video.</p></div>
+      <div class="step"><svg viewBox="0 0 56 56" aria-hidden="true"><rect x="10" y="4" width="36" height="48" rx="5" fill="#d9480f"/><path d="M18 18 h20 M18 26 h20 M18 34 h12" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="40" cy="42" r="9" fill="#ffc145"/><path d="M36 42 l3 3 5-6" stroke="#0d1b2a" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg><h3>3. Kerjakan latihan</h3><p>Selesaikan soal di Buku Latihan dari instruktur, lalu tandai stasiun sebagai selesai.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="standar" aria-labelledby="hs">
+  <div class="wrap std">
+    <div>
+      <h2 id="hs">Selaras dengan standar industri</h2>
+      <p class="sub">Materi disusun mengacu pada standar kompetensi nasional dan cakupan sertifikasi analis data yang banyak diminta perusahaan.</p>
+      <p class="sub">Videonya tanpa suara. Semua instruksi tampil sebagai teks di layar, jadi tetap bisa diikuti di ruang kelas maupun di tempat ramai.</p>
+    </div>
+    <div class="scroll">
+      <table class="stack">
+        <thead><tr><th>Acuan</th><th>Cakupan</th><th>Materi terkait</th></tr></thead>
+        <tbody>
+          <tr><td data-l="Acuan">SKKNI Data Science (Kepmenaker 299/2020)</td><td data-l="Cakupan">Objektif bisnis sampai pemeliharaan model</td><td data-l="Materi">P1, P10, P14, A2</td></tr>
+          <tr><td data-l="Acuan">SKKNI Data Analitik (Kepmenaker 200/2021)</td><td data-l="Cakupan">Analisis masalah, pengolahan data, evaluasi hasil</td><td data-l="Materi">P7, P8, P13</td></tr>
+          <tr><td data-l="Acuan">Google Data Analytics Certificate</td><td data-l="Cakupan">Spreadsheet, SQL, Python, visualisasi</td><td data-l="Materi">P3–P12</td></tr>
+          <tr><td data-l="Acuan">Microsoft PL-300 (Power BI)</td><td data-l="Cakupan">Siapkan, modelkan, visualisasikan data</td><td data-l="Materi">P12, A5, A6</td></tr>
+          <tr><td data-l="Acuan">UU No. 27/2022 Pelindungan Data Pribadi</td><td data-l="Cakupan">Etika dan anonimisasi data</td><td data-l="Materi">P15</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band" id="info">
+  <div class="wrap">
+    <div><h3>Akademi Data BPVP Padang</h3><p>Pelatihan Junior Data Analis. Materi: Data Science dengan Python, Pertemuan 1–15 dan materi Lanjut A1–A6.</p></div>
+    <div><h3>Perlengkapan</h3><p>Python 3, VS Code atau Google Colab, library pandas, numpy, matplotlib, seaborn, scikit-learn, serta Excel atau Google Sheets.</p></div>
+    <div><h3>Bahan pendamping</h3><p>Slide, Modul Ajar, dan Buku Latihan beserta kunci jawaban tersedia dari instruktur.</p></div>
+  </div>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dt">
+  <div class="dh"><h3 id="dt">Video</h3><button class="x" id="dx" type="button" aria-label="Tutup video">×</button></div>
+  <video id="vid" controls playsinline preload="metadata"></video>
+  <div class="dbody">
+    <div class="tabs" role="tablist" aria-label="Jenis video" id="tabs"></div>
+    <div class="sp"><button class="btn nb" id="prev" type="button">← Sebelumnya</button><button class="btn nb" id="next" type="button">Berikutnya →</button></div>
+    <label class="chk" id="dchkl"><input type="checkbox" id="dchk"> Tandai stasiun ini selesai</label>
+    <p class="note">Tekan spasi untuk jeda, Esc untuk menutup. Video tanpa suara; instruksi tampil sebagai teks.</p>
+  </div>
+</dialog>
+
+<script>
+{
+const L = {1: "Pemula", 2: "Menengah", 3: "Lanjut"};
+const M = [
+ ["P1","Konsep Dasar Data Science dalam SI",1,"Konsep_Data_Science","Konsep_Data_Science",98,72,["Tiga pilar Data Science","Workflow dan etika"]],
+ ["P2","Python, Instalasi Python dan VS Code",1,"Python_Lingkungan_Kerja","Instalasi_Python_VSCode",87,88,["Instalasi dan PATH","Program pertama"]],
+ ["P3","Tipe Data, Casting, dan Operator",1,"Tipe_Data_Casting_Operator","Tipe_Data_Casting_Operator",93,125,["Casting dan TypeError","Operator Python"]],
+ ["P4","Percabangan dan Perulangan",1,"Percabangan_Perulangan","Percabangan_Perulangan",88,108,["if-elif-else","for, while, break"]],
+ ["P5","Function, Struktur Data, Input & File",1,"Function_StrukturData_File","Function_StrukturData_File",88,126,["Fungsi dan return","Program KRS dari file"]],
+ ["P6","Visualisasi Data dengan Matplotlib",1,"Visualisasi","Visualisasi_Matplotlib",87,149,["Line, bar, subplot","Grafik yang jujur"]],
+ ["P7","Pengumpulan dan Pembersihan Data",1,"Pengumpulan_Pembersihan_Data","Pengumpulan_Pembersihan_Data",91,97,["Missing value, duplikat","Outlier dengan IQR"]],
+ ["P8","Statistik Deskriptif untuk Bisnis",2,"Statistik_Deskriptif","Statistik_Deskriptif",80,175,["Mean, median, std","Insight bisnis"]],
+ ["P9","Analisis dengan Pandas, NumPy, Matplotlib",2,"Pandas_NumPy_Matplotlib","Pandas_NumPy_Matplotlib",85,113,["groupby dan kontribusi","Dashboard 4 grafik"]],
+ ["P10","Profesi Data dan Standar Industri",2,"Profesi_Data_Standar","Profesi_Data_Git",92,103,["SKKNI dan CRISP-DM","Git dan README"]],
+ ["P11","SQL untuk Analisis Data",2,"SQL","SQL_Analisis_Data",85,136,["SELECT, GROUP BY","JOIN dan LEFT JOIN"]],
+ ["P12","Spreadsheet dan Dashboard BI",2,"Spreadsheet_BI","Spreadsheet_Dashboard_BI",87,103,["SUMIFS, pivot, KPI","DAX dan desain dashboard"]],
+ ["P13","EDA Lanjutan dan Data Storytelling",2,"EDA_Storytelling","EDA_Storytelling",92,99,["Korelasi dan tren","Cerita data"]],
+ ["P14","Pengantar Machine Learning",3,"Machine_Learning","Machine_Learning",85,167,["Regresi dan klasifikasi","Precision dan recall"]],
+ ["P15","Portofolio, Etika Data, Kesiapan Kerja",3,"Portofolio_Etika_Karier","Portofolio_Etika_Karier",93,122,["Capstone dan UU PDP","CV dan wawancara"]],
+ ["A1","SQL Lanjut: CTE dan Window Function",3,null,"SQL_Lanjut_Window_Function",0,144,["Running total, LAG","RANK, ROW_NUMBER"]],
+ ["A2","ML Lanjut: Pipeline, CV, Tuning",3,null,"ML_Pipeline_CV_Tuning",0,180,["Random Forest vs KNN","GridSearchCV"]],
+ ["A3","Clustering dan Segmentasi RFM",3,null,"Clustering_RFM",0,143,["K-Means, silhouette","Strategi per segmen"]],
+ ["A4","Time Series dan Forecasting",3,null,"Time_Series_Forecasting",0,142,["Moving average","Forecast dan MAPE"]],
+ ["A5","Otomasi Laporan Excel",3,null,"Otomasi_Laporan_Excel",0,97,["Excel otomatis + grafik","Penjadwalan"]],
+ ["A6","Dashboard Streamlit dan Deployment",3,null,"Dashboard_Streamlit_Deployment",0,103,["KPI dan filter","requirements, deploy"]]
+].map(([id,t,lv,te,pr,dt,dp,pts])=>{
+  const p = id.startsWith("A") ? `Lanjut_${id}_${pr}` : `Praktik_P${id.slice(1).padStart(2,"0")}_${pr}`;
+  const v = [];
+  if (te) v.push({k:"Teori", f:`Teori_P${id.slice(1).padStart(2,"0")}_${te}`, d:dt});
+  v.push({k:"Praktik", f:p, d:dp});
+  return {id,t,lv,v,pts};
+});
+const zc = lv => `var(--z${lv})`;
+const zHex = {1:"#2bb3ac",2:"#7a98ff",3:"#ff8a5c"};
+const SH = {"P1": "Konsep DS", "P2": "Instalasi", "P3": "Tipe data", "P4": "Logika", "P5": "Fungsi & file", "P6": "Visualisasi", "P7": "Cleaning", "P8": "Statistik", "P9": "Pandas", "P10": "Profesi data", "P11": "SQL", "P12": "Dashboard BI", "P13": "EDA", "P14": "Machine learning", "P15": "Portofolio", "A1": "SQL lanjut", "A2": "ML lanjut", "A3": "Segmentasi", "A4": "Forecasting", "A5": "Otomasi", "A6": "Streamlit"};
+const fmt = s => `${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
+let done = new Set(), last = null;
+try { done = new Set(JSON.parse(localStorage.getItem("ad_done") || "[]")); last = localStorage.getItem("ad_last"); } catch(e) {}
+const save = () => { try { localStorage.setItem("ad_done", JSON.stringify([...done])); if (last) localStorage.setItem("ad_last", last); } catch(e) {} };
+
+const grid = document.getElementById("grid");
+let filt = "all", query = "";
+function cards(){
+  const q = query.trim().toLowerCase();
+  const list = M.filter(m => (filt==="all" || String(m.lv)===filt) && (!q || (m.id+" "+m.t+" "+m.pts.join(" ")).toLowerCase().includes(q)));
+  grid.innerHTML = list.length ? list.map(m => `
+    <article class="card${done.has(m.id)?" done":""}" style="--c:${zc(m.lv)}" id="kartu-${m.id}">
+      <div class="ch"><span class="num" aria-hidden="true">${m.id}</span><div><span class="lvl">${L[m.lv]} · ${m.id}</span><h3>${m.t}</h3></div></div>
+      <ul>${m.pts.map(p=>`<li>${p}</li>`).join("")}</ul>
+      <div class="acts">${m.v.map((v,i)=>`<button class="btn play" type="button" data-id="${m.id}" data-i="${i}">▶ ${v.k} <small>${fmt(v.d)}</small></button>`).join("")}</div>
+      <label class="chk"><input type="checkbox" data-done="${m.id}" ${done.has(m.id)?"checked":""}> Selesai</label>
+    </article>`).join("") : `<p class="empty">Tidak ada materi yang cocok dengan pencarian “${q.replace(/[&<>"']/g,"")}”. Coba kata lain, misalnya SQL atau grafik.</p>`;
+}
+
+const svg = document.getElementById("map"), fig = document.getElementById("mapfig");
+function drawMap(){
+  const W = fig.clientWidth, narrow = W < 560;
+  const rows = [M.filter(m=>m.lv===1), M.filter(m=>m.lv===2), M.filter(m=>m.lv===3)];
+  const left = narrow ? 40 : 120, right = narrow ? 40 : 64, rowH = narrow ? 92 : 112, top = 44;
+  const H = top + rowH * 2 + (narrow ? 34 : 60);
+  fig.style.minHeight = H + "px";
+  const r = narrow ? 14 : 19;
+  const pts = [];
+  rows.forEach((row, ri) => {
+    const y = top + ri*rowH, n = row.length, span = W - left - right - 2*r;
+    row.forEach((m, i) => {
+      const t = n===1 ? .5 : i/(n-1);
+      const x = left + r + (ri%2 ? 1-t : t) * span;
+      pts.push({m, x, y});
+    });
+  });
+  let d = `M${pts[0].x} ${pts[0].y}`;
+  for (let i=1;i<pts.length;i++){
+    const a=pts[i-1], b=pts[i];
+    if (a.y===b.y) d += ` L${b.x} ${b.y}`;
+    else { const c = a.x > W/2 ? Math.max(a.x,b.x)+44 : Math.min(a.x,b.x)-44; d += ` C${c} ${a.y} ${c} ${b.y} ${b.x} ${b.y}`; }
+  }
+  const lastIdx = pts.reduce((k,p,i)=>done.has(p.m.id)?i:k,-1);
+  const labels = narrow ? "" : rows.map((row,ri)=>`<text x="14" y="${top+ri*rowH+5}" fill="${zHex[ri+1]}" font-size="14" font-weight="700">${L[ri+1]}</text>`).join("");
+  svg.innerHTML = `<path d="${d}" fill="none" stroke="#ffffff22" stroke-width="${narrow?8:12}" stroke-linecap="round"/>
+   <path d="${d}" fill="none" stroke="#ffffff55" stroke-width="2" stroke-dasharray="2 8" stroke-linecap="round"/>
+   ${labels}
+   ${pts.map((p,i)=>{
+     const ok = done.has(p.m.id), col = zHex[p.m.lv];
+     return `<g class="stn" tabindex="0" role="button" data-id="${p.m.id}" aria-label="${p.m.id}: ${p.m.t}${ok?", selesai":""}">
+       <circle class="ring" cx="${p.x}" cy="${p.y}" r="${r+5}" fill="none" stroke="${ok?"#ffc145":"transparent"}" stroke-width="3"/>
+       <circle cx="${p.x}" cy="${p.y}" r="${r}" fill="${ok?"#ffc145":col}" stroke="#06283f" stroke-width="3"/>
+       <text x="${p.x}" y="${p.y+ (narrow?4:5)}" text-anchor="middle" font-size="${narrow?10:12}" font-weight="800" fill="#06283f">${p.m.id}</text>
+       ${!narrow && (W-left-right)/(rows[p.m.lv-1].length-1) > 96 ? `<text x="${p.x}" y="${p.y+r+20}" text-anchor="middle" font-size="12" fill="#cfe0ee">${SH[p.m.id]}</text>`:""}
+     </g>`;}).join("")}`;
+}
+const ro = new ResizeObserver(drawMap); ro.observe(fig);
+
+function progress(){
+  const n = done.size, p = Math.round(n/M.length*100);
+  document.getElementById("pct").textContent = p + "%";
+  document.getElementById("pfill").style.width = p + "%";
+  document.getElementById("pbar").setAttribute("aria-valuenow", p);
+  const nxt = M.find(m=>!done.has(m.id));
+  document.getElementById("pinfo").textContent = `${n} dari ${M.length} stasiun ditandai selesai.` + (nxt ? ` Berikutnya: ${nxt.id} ${nxt.t}.` : " Selamat, seluruh jalur selesai!");
+  document.getElementById("lanjut").textContent = n ? `Lanjutkan: ${nxt ? nxt.id : "ulangi P1"}` : "Mulai dari P1";
+}
+function refresh(){ cards(); drawMap(); progress(); }
+
+const dlg = document.getElementById("dlg"), vid = document.getElementById("vid"), tabs = document.getElementById("tabs");
+let cur = null, curI = 0;
+function open(id, i=0){
+  cur = M.find(m=>m.id===id); curI = Math.min(i, cur.v.length-1);
+  document.getElementById("dt").textContent = `${cur.id} · ${cur.t}`;
+  tabs.innerHTML = cur.v.map((v,k)=>`<button class="tab" role="tab" type="button" aria-selected="${k===curI}" data-k="${k}">${v.k} · ${fmt(v.d)}</button>`).join("");
+  const v = cur.v[curI];
+  vid.poster = `poster/${v.f}.jpg`; vid.src = `videos/${v.f}.mp4`;
+  document.getElementById("dchk").checked = done.has(cur.id);
+  const idx = M.indexOf(cur);
+  document.getElementById("prev").disabled = idx===0; document.getElementById("next").disabled = idx===M.length-1;
+  last = cur.id; save();
+  if (!dlg.open) dlg.showModal();
+  vid.play().catch(()=>{});
+}
+function close(){ vid.pause(); vid.removeAttribute("src"); vid.load(); dlg.close(); }
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-id].play, .stn"); if (b) { open(b.dataset.id, +(b.dataset.i||0)); return; }
+  const c = e.target.closest(".chip"); if (c) { filt = c.dataset.f; document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed", x===c)); cards(); return; }
+  const t = e.target.closest(".tab"); if (t) { open(cur.id, +t.dataset.k); }
+});
+svg.addEventListener("keydown", e => { const g = e.target.closest(".stn"); if (g && (e.key==="Enter"||e.key===" ")) { e.preventDefault(); open(g.dataset.id); } });
+grid.addEventListener("change", e => { const id = e.target.dataset.done; if (!id) return; e.target.checked ? done.add(id) : done.delete(id); save(); refresh(); });
+document.getElementById("q").addEventListener("input", e => { query = e.target.value; cards(); });
+document.getElementById("dx").addEventListener("click", close);
+dlg.addEventListener("cancel", e => { e.preventDefault(); close(); });
+dlg.addEventListener("click", e => { if (e.target === dlg) close(); });
+document.getElementById("dchk").addEventListener("change", e => { e.target.checked ? done.add(cur.id) : done.delete(cur.id); save(); refresh(); });
+document.getElementById("prev").addEventListener("click", () => { const i = M.indexOf(cur); if (i>0) open(M[i-1].id); });
+document.getElementById("next").addEventListener("click", () => { const i = M.indexOf(cur); if (i<M.length-1) open(M[i+1].id); });
+vid.addEventListener("ended", () => { if (curI < cur.v.length-1) open(cur.id, curI+1); else { done.add(cur.id); save(); refresh(); document.getElementById("dchk").checked = true; } });
+document.getElementById("lanjut").addEventListener("click", () => { const nxt = M.find(m=>!done.has(m.id)) || M[0]; open(nxt.id); });
+refresh();
+}
+</script>
+</body>
+</html>
